@@ -1,0 +1,7 @@
+.git
+samples
+tests
+evidence
+tools
+__pycache__
+*.pyc

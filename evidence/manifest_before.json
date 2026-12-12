@@ -1,0 +1,93 @@
+{
+  "ok": true,
+  "session_id": "76ba7a260b994157a67f79bee694508e",
+  "archive": {
+    "length": 2146,
+    "block_size": 256,
+    "total_blocks": 9,
+    "photos": 2,
+    "section": "single-volume ZIP32, stored, unencrypted"
+  },
+  "gaps": {
+    "count": 10,
+    "blocks": [
+      4
+    ],
+    "missing_bytes": 10,
+    "ranges": [
+      {
+        "offset": 1024,
+        "length": 5
+      },
+      {
+        "offset": 1275,
+        "length": 5
+      }
+    ],
+    "unfilled_ranges": [
+      {
+        "offset": 1024,
+        "length": 5
+      },
+      {
+        "offset": 1275,
+        "length": 5
+      }
+    ]
+  },
+  "photos": [
+    {
+      "index": 0,
+      "name": "ridge-camera-a.jpg",
+      "header_offset": 0,
+      "data_offset": 48,
+      "size": 1000,
+      "crc32": "eeb44f49",
+      "method": 0,
+      "flags": 0,
+      "data_end": 1048,
+      "missing_bytes": 5,
+      "missing_ranges": [
+        {
+          "offset": 1024,
+          "length": 5
+        }
+      ],
+      "status": "pending",
+      "downloadable": false,
+      "download_url": null
+    },
+    {
+      "index": 1,
+      "name": "ridge-camera-b.jpg",
+      "header_offset": 1048,
+      "data_offset": 1096,
+      "size": 900,
+      "crc32": "381e6ec8",
+      "method": 0,
+      "flags": 0,
+      "data_end": 1996,
+      "missing_bytes": 5,
+      "missing_ranges": [
+        {
+          "offset": 1275,
+          "length": 5
+        }
+      ],
+      "status": "pending",
+      "downloadable": false,
+      "download_url": null
+    }
+  ],
+  "retransmit_plan": {
+    "blocks": [
+      4
+    ],
+    "count": 1,
+    "feasible": true,
+    "note": "补发这些块后，所有照片都能唯一还原；数量已最小化。"
+  },
+  "received_blocks": [],
+  "rejected_blocks": [],
+  "events": []
+}

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山顶观测站 · 照片补发恢复台</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c2330; --line:#2b3442;
+    --ink:#e6edf3; --muted:#8b98a9; --accent:#4cc2ff; --ok:#3fb950;
+    --warn:#d29922; --bad:#f85149; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{padding:22px 28px 10px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+  header h1{margin:0;font-size:20px;letter-spacing:.3px}
+  header .sub{color:var(--muted);font-size:13px}
+  main{max-width:1180px;margin:0 auto;padding:22px 20px 90px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin:0 0 18px}
+  .card h2{margin:0 0 12px;font-size:16px}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;color:var(--muted);font-size:12.5px;margin-bottom:5px}
+  input[type=file],input[type=text],input[type=number]{width:100%;background:var(--panel2);color:var(--ink);
+    border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:14px var(--mono)}
+  input[type=file]{padding:7px}
+  .grow{flex:1;min-width:280px}
+  button{background:var(--accent);color:#04121c;border:0;border-radius:8px;padding:9px 16px;font-weight:650;cursor:pointer}
+  button:hover{filter:brightness(1.08)}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .hint{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;letter-spacing:.2px}
+  .p-ok{background:rgba(63,185,80,.16);color:var(--ok)}
+  .p-warn{background:rgba(210,153,34,.16);color:var(--warn)}
+  .p-bad{background:rgba(248,81,73,.16);color:var(--bad)}
+  .p-mut{background:rgba(139,152,169,.16);color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+  code,.mono{font-family:var(--mono);font-size:12.5px}
+  .scroll{overflow-x:auto}
+  .empty{color:var(--muted);padding:8px 2px}
+  .msg{border-radius:8px;padding:10px 12px;margin:10px 0 0;font-size:13.5px;white-space:pre-wrap}
+  .msg.err{background:rgba(248,81,73,.12);border:1px solid rgba(248,81,73,.4)}
+  .msg.good{background:rgba(63,185,80,.12);border:1px solid rgba(63,185,80,.4)}
+  .msg.info{background:rgba(76,194,255,.1);border:1px solid rgba(76,194,255,.35)}
+  .blocks{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+  .blk{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+       padding:8px 12px;font-size:14px}
+  .blk b{color:var(--accent)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px}
+  .kv div:nth-child(odd){color:var(--muted)}
+  .events{max-height:180px;overflow:auto}
+  .foot{position:fixed;left:0;right:0;bottom:0;background:rgba(14,17,22,.92);border-top:1px solid var(--line);
+        padding:9px 20px;font-size:12.5px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--ok);margin-right:6px}
+  .dot.off{background:var(--bad)}
+  .inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .inline input[type=number]{width:110px}
+</style>
+</head>
+<body>
+<header>
+  <h1>山顶观测站 · 照片补发恢复台</h1>
+  <span class="sub">单卷 ZIP32 · stored 未加密 · 本地头含长度与 CRC32 · 256 字节分块</span>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1 · 上传单卷 ZIP32 并标出漏收字节</h2>
+    <div class="row">
+      <div class="grow">
+        <label for="file">包文件</label>
+        <input type="file" id="file" accept=".zip,application/zip,application/octet-stream">
+      </div>
+      <div style="min-width:120px">
+        <label>&nbsp;</label>
+        <button id="uploadBtn">上传并解析</button>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <label for="gaps">漏收后填零的字节偏移（包内全局偏移，从 0 起算）</label>
+      <input type="text" id="gaps" placeholder="例：1024-1028, 1275:5   支持 单点 123 / 区间 123-130 / 起点:长度 123:8">
+      <div class="hint">可留空表示包完整；缺口必须落在照片正文内，最多涉及 12 个 256 字节块。也可上传标注文件（每行一个 token）。</div>
+      <div class="hint" style="margin-top:6px">
+      <label for="gapsFile" style="display:inline;margin-right:8px">或上传标注文件</label>
+      <input type="file" id="gapsFile" accept="text/plain,.txt" style="max-width:340px">
+    </div>
+    </div>
+    <div id="uploadMsg"></div>
+  </section>
+
+  <section class="card" id="statusCard" hidden>
+    <h2>2 · 实收概况与可下载清单</h2>
+    <div class="grid2">
+      <div class="kv" id="summary"></div>
+      <div>
+        <div style="color:var(--muted);font-size:12px;margin-bottom:6px">补发计划（最少块数）</div>
+        <div class="blocks" id="planBlocks"></div>
+        <div class="hint" id="planNote"></div>
+      </div>
+    </div>
+    <div class="scroll" style="margin-top:16px">
+      <table>
+        <thead><tr>
+          <th>#</th><th>照片</th><th>正文偏移</th><th>长度</th><th>原 CRC32</th>
+          <th>缺口字节</th><th>状态</th><th>原图</th>
+        </tr></thead>
+        <tbody id="photoRows"><tr><td colspan="8" class="empty">尚未上传</td></tr></tbody>
+      </table>
+    </div>
+    <div id="missingDetail" class="hint" style="margin-top:10px"></div>
+  </section>
+
+  <section class="card" id="blockCard" hidden>
+    <h2>3 · 按块号补交原块</h2>
+    <div class="inline">
+      <div>
+        <label for="blockNo">块号（从 0 起）</label>
+        <input type="number" id="blockNo" min="0" value="0">
+      </div>
+      <div style="flex:1;min-width:260px">
+        <label for="blockFile">该块原始字节（256 字节，末块可短）</label>
+        <input type="file" id="blockFile">
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <button id="submitBlockBtn">提交补块</button>
+      </div>
+    </div>
+    <div class="hint">也可直接把原始字节粘贴为十六进制：</div>
+    <div class="inline" style="margin-top:6px">
+      <input type="text" id="blockHex" placeholder="十六进制，可含空格" style="flex:1;min-width:280px">
+      <button class="ghost" id="submitHexBtn">提交十六进制</button>
+    </div>
+    <div id="blockMsg"></div>
+    <div style="margin-top:18px">
+      <div style="color:var(--muted);font-size:12px;margin-bottom:6px">已收块 / 被拒记录</div>
+      <div class="events" id="events"><div class="empty">暂无</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>怎么算“能唯一还原”</h2>
+    <p class="hint" style="margin:0">
+      照片不压缩、不加密，本地头带原始长度和 CRC32，CRC 是 32 位线性校验。已知正文除缺口外的全部字节时，
+      每个缺失字节贡献 8 个未知位：≤4 个缺失字节时，32 个校验方程可唯一解出（满秩）；
+      超过 4 个字节则未知量多于方程，只能保持“待定”。工具会对补块候选做秩判定，
+      只有补完后每张照片都满秩、且能通过原 CRC 校验，才开放该照片原图下载。
+      补交的块若与实收字节冲突、或让任何照片从可还原变成无解/多解，整块拒收，进度不变。
+    </p>
+  </section>
+</main>
+
+<div class="foot">
+  <span><span class="dot" id="healthDot"></span><span id="healthText">服务检查中…</span></span>
+  <span id="sessionText">尚无会话</span>
+  <span>服务端只做校验与还原，不落盘上传内容。</span>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+let SID = null;
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => (
+  {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, opts);
+  let body = null;
+  const ct = res.headers.get("content-type") || "";
+  if (ct.includes("application/json")) body = await res.json();
+  else body = await res.text();
+  return { ok: res.ok, status: res.status, body };
+}
+
+function msg(el, text, kind = "info") {
+  el.innerHTML = text ? `<div class="msg ${kind}">${esc(text)}</div>` : "";
+}
+
+function statusPill(s) {
+  const map = {
+    restorable: ["p-ok", "可还原 · 可下载"],
+    complete: ["p-ok", "完整"],
+    pending: ["p-warn", "待定 · 缺信息"],
+    inconsistent: ["p-bad", "无解 / 标注冲突"],
+  };
+  const [cls, label] = map[s] || ["p-mut", s];
+  return `<span class="pill ${cls}">${esc(label)}</span>`;
+}
+
+function fmtRanges(ranges) {
+  if (!ranges || !ranges.length) return "—";
+  return ranges.map(r => r.length === 1 ? `${r.offset}` : `${r.offset}-${r.offset + r.length - 1}`).join(", ");
+}
+
+function renderManifest(m) {
+  SID = m.session_id;
+  $("statusCard").hidden = false;
+  $("blockCard").hidden = false;
+
+  const a = m.archive, g = m.gaps;
+  $("summary").innerHTML = `
+    <div>包长</div><div class="mono">${a.length} 字节 · ${a.total_blocks} 块 × ${a.block_size}B</div>
+    <div>照片数</div><div class="mono">${a.photos}</div>
+    <div>缺口</div><div class="mono">${g.count} 字节 / ${g.missing_bytes} 未补 · 涉及块 ${g.blocks.join(", ") || "—"}</div>
+    <div>缺口区间</div><div class="mono">${esc(fmtRanges(g.unfilled_ranges))}</div>
+    <div>会话</div><div class="mono">${esc(SID)}</div>`;
+
+  const plan = m.retransmit_plan || { blocks: [], count: 0 };
+  $("planBlocks").innerHTML = plan.blocks.length
+    ? plan.blocks.map(b => `<span class="blk">块 <b>${b}</b> · ${b * a.block_size}–${Math.min((b + 1) * a.block_size, a.length) - 1}</span>`).join("")
+    : `<span class="pill p-ok">无需补发</span>`;
+  $("planNote").textContent = plan.note || "";
+
+  const rows = m.photos.map(p => {
+    const dl = p.downloadable
+      ? `<a href="/api/sessions/${SID}/photo?index=${p.index}" download><button class="ghost">下载原图</button></a>`
+      : `<span class="hint">不可下载</span>`;
+    return `<tr>
+      <td>${p.index}</td>
+      <td class="mono">${esc(p.name)}</td>
+      <td class="mono">${p.data_offset}</td>
+      <td class="mono">${p.size}</td>
+      <td class="mono">${esc(p.crc32)}</td>
+      <td class="mono">${p.missing_bytes ? esc(fmtRanges(p.missing_ranges)) : "—"}</td>
+      <td>${statusPill(p.status)}</td>
+      <td>${dl}</td>
+    </tr>`;
+  }).join("");
+  $("photoRows").innerHTML = rows || `<tr><td colspan="8" class="empty">包内没有照片</td></tr>`;
+
+  const missing = m.photos.filter(p => p.missing_bytes).map(p => `${p.name}: ${p.missing_bytes} 字节 @ ${fmtRanges(p.missing_ranges)}`);
+  $("missingDetail").textContent = missing.length ? missing.join("  |  ") : "所有照片字节齐全。";
+
+  const ev = m.events || [];
+  $("events").innerHTML = ev.length ? ev.slice().reverse().map(e => {
+    if (e.type === "block_accepted")
+      return `<div class="msg good" style="margin:6px 0">✔ 块 ${e.block} 已接收 · 剩余缺口 ${e.remaining_missing_bytes} 字节</div>`;
+    return `<div class="msg err" style="margin:6px 0">✘ 块 ${e.block} 拒收：${esc(e.reason || "")}</div>`;
+  }).join("") : `<div class="empty">暂无</div>`;
+
+  $("sessionText").textContent = `当前会话 ${SID.slice(0, 12)}… · ${m.received_blocks.length} 块已收`;
+  if (plan.blocks.length) $("blockNo").value = plan.blocks[0];
+}
+
+async function refresh() {
+  if (!SID) return;
+  const r = await api(`/api/sessions/${SID}`);
+  if (r.ok) renderManifest(r.body);
+}
+
+$("uploadBtn").onclick = async () => {
+  const file = $("file").files[0];
+  if (!file) { msg($("uploadMsg"), "请先选择 ZIP 包。", "err"); return; }
+  let gapsText = $("gaps").value.trim();
+  const gf = $("gapsFile").files[0];
+  if (gf) {
+    try { gapsText = (gapsText + " " + await gf.text()).trim(); }
+    catch (e) { msg($("uploadMsg"), "标注文件读取失败：" + e, "err"); return; }
+  }
+  const fd = new FormData();
+  fd.append("archive", file, file.name);
+  fd.append("gaps", gapsText);
+  msg($("uploadMsg"), "解析中…", "info");
+  const r = await api("/api/upload", { method: "POST", body: fd });
+  if (r.ok) {
+    renderManifest(r.body);
+    const warn = (r.body.upload && r.body.upload.warnings || []).join("\n");
+    msg($("uploadMsg"), `已接收 ${r.body.upload.bytes} 字节，识别 ${r.body.photos.length} 张照片。` + (warn ? "\n" + warn : ""), "good");
+  } else {
+    const b = r.body || {};
+    msg($("uploadMsg"), `坏包拒收：${b.code || r.status}\n${b.message || ""}`, "err");
+    $("statusCard").hidden = true; $("blockCard").hidden = true; SID = null;
+  }
+};
+
+async function submitBlock(payloadInit, label) {
+  if (!SID) { msg($("blockMsg"), "请先上传包。", "err"); return; }
+  const n = parseInt($("blockNo").value, 10);
+  if (!Number.isFinite(n) || n < 0) { msg($("blockMsg"), "块号无效。", "err"); return; }
+  msg($("blockMsg"), `提交块 ${n}…`, "info");
+  const r = await api(`/api/sessions/${SID}/blocks?block=${n}`, payloadInit);
+  const b = r.body || {};
+  if (r.ok && b.accepted) msg($("blockMsg"), `块 ${n} 已接收，清单已更新。`, "good");
+  else msg($("blockMsg"), `块 ${n} 拒收（${b.code || r.status}）：${b.message || ""}`, "err");
+  if (b.status) renderManifest(b.status);
+}
+
+$("submitBlockBtn").onclick = async () => {
+  const f = $("blockFile").files[0];
+  if (!f) { msg($("blockMsg"), "请选择块文件。", "err"); return; }
+  const buf = new Uint8Array(await f.arrayBuffer());
+  await submitBlock({ method: "POST", body: buf, headers: { "Content-Type": "application/octet-stream" } });
+};
+
+$("submitHexBtn").onclick = async () => {
+  const hex = $("blockHex").value.replace(/[^0-9a-fA-F]/g, "");
+  if (!hex || hex.length % 2) { msg($("blockMsg"), "十六进制长度必须为偶数。", "err"); return; }
+  const bytes = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  await submitBlock({ method: "POST", body: bytes, headers: { "Content-Type": "application/octet-stream" } });
+};
+
+async function health() {
+  try {
+    const r = await api("/healthz");
+    $("healthDot").classList.toggle("off", !r.ok);
+    $("healthText").textContent = r.ok ? `服务正常 · ${r.body.sessions} 个会话` : "服务异常";
+  } catch (e) {
+    $("healthDot").classList.add("off");
+    $("healthText").textContent = "服务不可达";
+  }
+}
+health(); setInterval(health, 20000);
+</script>
+</body>
+</html>

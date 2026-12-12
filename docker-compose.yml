@@ -1,0 +1,30 @@
+services:
+  ziprescue:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ziprescue:1.0.0
+    container_name: ziprescue
+    ports:
+      - "8080:8080"
+    environment:
+      ZIPRESCUE_PORT: "8080"
+      ZIPRESCUE_MAX_UPLOAD: "67108864"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2).status==200 else 1)"
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

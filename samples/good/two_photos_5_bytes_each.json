@@ -1,0 +1,59 @@
+{
+  "archive": "two_photos_5_bytes_each.zip",
+  "original_archive": "two_photos_5_bytes_each.original.zip",
+  "original_size": 2146,
+  "block_size": 256,
+  "photos": [
+    {
+      "name": "ridge-camera-a.jpg",
+      "data_offset": 48,
+      "size": 1000,
+      "crc32": "eeb44f49",
+      "sha256": "aa562a25b848d0609dc7cea9c5d9bbf2f0ca541eb251aea11e3b77af68558f48"
+    },
+    {
+      "name": "ridge-camera-b.jpg",
+      "data_offset": 1096,
+      "size": 900,
+      "crc32": "381e6ec8",
+      "sha256": "3b613ade099c4b261ad53f9373e1fd0437545f693b18da3673beec3d3e75ef55"
+    }
+  ],
+  "missing_offsets": [
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1275,
+    1276,
+    1277,
+    1278,
+    1279
+  ],
+  "missing_ranges": [
+    {
+      "offset": 1024,
+      "length": 5
+    },
+    {
+      "offset": 1275,
+      "length": 5
+    }
+  ],
+  "missing_per_photo": {
+    "ridge-camera-a.jpg": 5,
+    "ridge-camera-b.jpg": 5
+  },
+  "plan_blocks": [
+    4
+  ],
+  "plan_block_span": [
+    1024,
+    1280
+  ],
+  "plan_block_file": "block_4.bin",
+  "plan_block_sha256": "c2af7373ee3e2d751d62190db319b41b250b39101b3f8d2d699790fa4cd7071f",
+  "plan_block_hex": "a9fc90e0a7c0fbf12baae0f00959fa648175d70540d2ffd9504b0304140000000000b53d8c5dc86e1e3884030000840300001200000072696467652d63616d6572612d622e6a7067ffd8ffe04a4649460001a1caa0679303eeeb6b4d025d4f686e9c79a27d7aba82e1dad1cb4221afe2a80d9493d1eb093a542fc248b8685d275f94fc8153dcc3e8f6a33cda8d028d25b19b9db39dcd0daa584f18f6c823522a9fea43ce24a0e9fee9ad1371515a9fe306ac99d841983cc0f795c882f09a485ea86a2c352a55c82eb443b2bd4a340007240e65acf8d831e62e4f2d18e9d95badf8e09161a284fbe655b275e9349ccc7d858bdbdbff1a898af8c7a5e672eda705",
+  "gap_text": "1024, 1025, 1026, 1027, 1028, 1275, 1276, 1277, 1278, 1279"
+}

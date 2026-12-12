@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "problems": [],
+  "photos": {
+    "ridge-camera-a.jpg": {
+      "local_missing": [],
+      "missing": 0,
+      "unique": true,
+      "consistent": true
+    },
+    "ridge-camera-b.jpg": {
+      "local_missing": [],
+      "missing": 0,
+      "unique": true,
+      "consistent": true
+    }
+  },
+  "plan": {
+    "sufficient": true,
+    "reported": [],
+    "minimum_size": 0,
+    "minimum_example": []
+  }
+}

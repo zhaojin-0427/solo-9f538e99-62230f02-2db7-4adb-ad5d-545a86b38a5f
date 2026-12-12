@@ -1,0 +1,73 @@
+test_bad_archives_report_reason_and_server_survives (test_http.HttpTests.test_bad_archives_report_reason_and_server_survives) ... 127.0.0.1 - "POST /api/upload HTTP/1.1" 400 -
+127.0.0.1 - "POST /api/upload HTTP/1.1" 400 -
+127.0.0.1 - "POST /api/upload HTTP/1.1" 400 -
+127.0.0.1 - "GET /healthz HTTP/1.1" 200 -
+ok
+test_bad_gap_annotation (test_http.HttpTests.test_bad_gap_annotation) ... 127.0.0.1 - "POST /api/upload HTTP/1.1" 400 -
+ok
+test_block_length_mismatch (test_http.HttpTests.test_block_length_mismatch) ... 127.0.0.1 - "POST /api/upload HTTP/1.1" 201 -
+127.0.0.1 - "POST /api/sessions/0d73d1137b2e42b0929cf602323cc473/blocks?block=0 HTTP/1.1" 400 -
+ok
+test_conflicting_block_rejected_and_progress_kept (test_http.HttpTests.test_conflicting_block_rejected_and_progress_kept) ... 127.0.0.1 - "POST /api/upload HTTP/1.1" 201 -
+127.0.0.1 - "POST /api/sessions/8b4304ec08084d95b96d28335a5cd637/blocks?block=0 HTTP/1.1" 409 -
+127.0.0.1 - "POST /api/sessions/8b4304ec08084d95b96d28335a5cd637/blocks?block=0 HTTP/1.1" 200 -
+ok
+test_health (test_http.HttpTests.test_health) ... 127.0.0.1 - "GET /healthz HTTP/1.1" 200 -
+ok
+test_index_served (test_http.HttpTests.test_index_served) ... 127.0.0.1 - "GET / HTTP/1.1" 200 -
+ok
+test_json_block_payload (test_http.HttpTests.test_json_block_payload) ... 127.0.0.1 - "POST /api/upload HTTP/1.1" 201 -
+127.0.0.1 - "POST /api/sessions/265b2d395df04668a33c4ade34bdbde1/blocks?block=0 HTTP/1.1" 200 -
+ok
+test_upload_and_download_flow (test_http.HttpTests.test_upload_and_download_flow) ... 127.0.0.1 - "POST /api/upload HTTP/1.1" 201 -
+127.0.0.1 - "GET /api/sessions/20cdd73f35b64ce59e160a269f23d349/photo?index=0 HTTP/1.1" 409 -
+127.0.0.1 - "POST /api/sessions/20cdd73f35b64ce59e160a269f23d349/blocks?block=0 HTTP/1.1" 200 -
+127.0.0.1 - "POST /api/sessions/20cdd73f35b64ce59e160a269f23d349/blocks?block=5 HTTP/1.1" 200 -
+127.0.0.1 - "GET /api/sessions/20cdd73f35b64ce59e160a269f23d349 HTTP/1.1" 200 -
+127.0.0.1 - "GET /api/sessions/20cdd73f35b64ce59e160a269f23d349/photo?index=0 HTTP/1.1" 200 -
+ok
+test_bad_cases_manifest (test_samples.BadSampleTests.test_bad_cases_manifest) ... ok
+test_reasons (test_samples.BadSampleTests.test_reasons) ... ok
+test_downloads_match_original_payload_bytes (test_samples.GoodSampleTests.test_downloads_match_original_payload_bytes) ... ok
+test_no_other_single_block_works (test_samples.GoodSampleTests.test_no_other_single_block_works) ... ok
+test_single_block_restores_both (test_samples.GoodSampleTests.test_single_block_restores_both) ... ok
+test_two_photos_each_missing_five (test_samples.GoodSampleTests.test_two_photos_each_missing_five) ... ok
+test_comments_and_newlines (test_units.AnnotationCommentTests.test_comments_and_newlines) ... ok
+test_five_bytes_not_unique (test_units.CrcSolverTests.test_five_bytes_not_unique) ... ok
+test_four_bytes_unique (test_units.CrcSolverTests.test_four_bytes_unique) ... ok
+test_positions_independent_of_order (test_units.CrcSolverTests.test_positions_independent_of_order) ... ok
+test_single_byte_recovered (test_units.CrcSolverTests.test_single_byte_recovered) ... ok
+test_wrong_crc_inconsistent (test_units.CrcSolverTests.test_wrong_crc_inconsistent) ... ok
+test_bad_token (test_units.GapParsingTests.test_bad_token) ... ok
+test_out_of_range (test_units.GapParsingTests.test_out_of_range) ... ok
+test_ranges_merge (test_units.GapParsingTests.test_ranges_merge) ... ok
+test_tokens (test_units.GapParsingTests.test_tokens) ... ok
+test_five_plus_five_needs_two_blocks (test_units.PlanMinimisationTests.test_five_plus_five_needs_two_blocks) ... ok
+test_four_plus_four_needs_only_one_block (test_units.PlanMinimisationTests.test_four_plus_four_needs_only_one_block) ... ok
+test_infeasible_annotation_reports_no_plan (test_units.PlanMinimisationTests.test_infeasible_annotation_reports_no_plan) ... ok
+test_twelve_block_cap (test_units.PlanMinimisationTests.test_twelve_block_cap) ... ok
+test_bad_block_length (test_units.SessionTests.test_bad_block_length) ... ok
+test_bad_block_number (test_units.SessionTests.test_bad_block_number) ... ok
+test_block_that_breaks_other_photo_rejected (test_units.SessionTests.test_block_that_breaks_other_photo_rejected) ... ok
+test_conflicting_block_rejected (test_units.SessionTests.test_conflicting_block_rejected) ... ok
+test_five_missing_bytes_need_block_then_complete (test_units.SessionTests.test_five_missing_bytes_need_block_then_complete) ... ok
+test_four_missing_bytes_restorable_without_block (test_units.SessionTests.test_four_missing_bytes_restorable_without_block) ... ok
+test_gap_outside_payload_rejected (test_units.SessionTests.test_gap_outside_payload_rejected) ... ok
+test_gap_over_limit_rejected (test_units.SessionTests.test_gap_over_limit_rejected) ... ok
+test_bad_central_signature (test_units.ZipScanTests.test_bad_central_signature) ... ok
+test_bad_first_signature (test_units.ZipScanTests.test_bad_first_signature) ... ok
+test_deflated_rejected (test_units.ZipScanTests.test_deflated_rejected) ... ok
+test_empty_archive (test_units.ZipScanTests.test_empty_archive) ... ok
+test_encrypted_flag_rejected (test_units.ZipScanTests.test_encrypted_flag_rejected) ... ok
+test_length_out_of_bounds (test_units.ZipScanTests.test_length_out_of_bounds) ... ok
+test_parses_stored_photos (test_units.ZipScanTests.test_parses_stored_photos) ... ok
+test_truncated (test_units.ZipScanTests.test_truncated) ... ok
+test_zip64_marker_rejected (test_units.ZipScanTests.test_zip64_marker_rejected) ... ok
+test_before_and_after_repair (test_verifier.VerifierTests.test_before_and_after_repair) ... ok
+test_verifier_detects_nonminimal_plan (test_verifier.VerifierTests.test_verifier_detects_nonminimal_plan) ... ok
+test_verifier_rejects_wrong_status (test_verifier.VerifierTests.test_verifier_rejects_wrong_status) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.772s
+
+OK

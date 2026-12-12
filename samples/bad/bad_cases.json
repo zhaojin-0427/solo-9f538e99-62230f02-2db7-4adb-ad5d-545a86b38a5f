@@ -1,0 +1,28 @@
+{
+  "bad_header_signature.zip": {
+    "expected": "bad_header_signature",
+    "description": "包首本地文件头签名被改写，扫描应立即拒绝并报告签名错误。",
+    "corruption": {
+      "offset": 0,
+      "original": "504b0304",
+      "now": "50580304"
+    }
+  },
+  "bad_length_out_of_bounds.zip": {
+    "expected": "length_out_of_bounds",
+    "description": "照片声明的长度被改大，正文结束位置越过包尾/中央目录。",
+    "corruption": {
+      "entry": "photo-a.jpg",
+      "declared_size": 10000700,
+      "archive_length": 1618
+    }
+  },
+  "bad_truncated.zip": {
+    "expected": "truncated_archive",
+    "description": "包在照片正文中间被截断，缺少正文尾部、中央目录和结尾记录。",
+    "corruption": {
+      "kept_bytes": 391,
+      "original_bytes": 1618
+    }
+  }
+}
